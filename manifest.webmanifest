@@ -1,13 +1,1 @@
-{
-  "name": "دانش‌یار",
-  "short_name": "دانش‌یار",
-  "description": "دستیار هوشمند دانشگاهی",
-  "lang": "fa",
-  "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f4f7fc",
-  "theme_color": "#f5f8ff",
-  "icons": []
-}
+{"name":"دانش‌یار","short_name":"دانش‌یار","description":"همراه هوشمند دانشگاهی","lang":"fa","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#f4f8ff","theme_color":"#f4f8ff","icons":[]}

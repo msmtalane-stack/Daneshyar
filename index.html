@@ -1,88 +1,14 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f8ff">
-  <meta name="description" content="دانش‌یار؛ دستیار هوشمند برنامه‌ریزی دانشگاهی">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
-  <title>دانش‌یار</title>
-</head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand"><div class="brand-mark">د</div><div><strong>دانش‌یار</strong><small>دستیار هوشمند دانشگاهی</small></div></div>
-      <button class="avatar" id="profileBtn" aria-label="حساب کاربری">👤</button>
-    </header>
-
-    <main>
-      <section class="welcome">
-        <div><span class="eyebrow">داشبورد دانشجو</span><h1>برنامه دانشگاهت،<br><em>همیشه همراهته.</em></h1>
-          <p>کلاس‌ها، سامانه‌ها و یادآوری‌ها در یک محیط ساده.</p></div>
-        <div class="orb">✦</div>
-      </section>
-
-      <section class="stats">
-        <article class="stat"><span>کلاس‌های امروز</span><b id="todayCount">۰</b></article>
-        <article class="stat"><span>سامانه‌های ذخیره‌شده</span><b id="siteCount">۰</b></article>
-        <article class="stat"><span>وضعیت اشتراک</span><b class="small-status" id="subStatus">آزمایشی</b></article>
-      </section>
-
-      <section class="section-head"><div><span class="eyebrow">برنامه‌ریزی</span><h2>برنامه هفتگی</h2></div><button class="text-btn" data-open="scheduleModal">+ افزودن کلاس</button></section>
-      <section class="week-strip" id="weekStrip"></section>
-      <section class="class-list" id="classList"></section>
-
-      <section class="section-head"><div><span class="eyebrow">اتصال</span><h2>سامانه‌های من</h2></div><button class="text-btn" data-open="siteModal">+ افزودن سایت</button></section>
-      <section class="site-list" id="siteList"></section>
-
-      <section class="feature-grid">
-        <article class="feature-card"><div class="feature-icon">✦</div><h3>دستیار هوشمند</h3><p>آماده برای کمک در مدیریت کلاس‌ها و سامانه‌ها.</p><span class="tag">در حال آماده‌سازی</span></article>
-        <article class="feature-card"><div class="feature-icon">◷</div><h3>یادآور کلاس</h3><p>برنامه را ثبت کن تا زمان کلاس‌ها را ببینی.</p><span class="tag">فعال در این نسخه</span></article>
-      </section>
-
-      <section class="referral-card">
-        <div><span class="eyebrow">دعوت ویژه</span><h2>کد معرف داری؟</h2><p>کد اختصاصی را وارد کن تا دسترسی هدیه برای حسابت بررسی شود.</p></div>
-        <div class="referral-form"><input id="refCode" placeholder="کد معرف" autocomplete="off"><button id="redeemBtn">ثبت کد</button></div>
-      </section>
-      <p class="footnote">نسخه آغازین دانش‌یار · اطلاعات این نسخه روی همین دستگاه ذخیره می‌شود.</p>
-    </main>
-
-    <nav class="bottom-nav"><a class="active" href="#top">⌂<span>خانه</span></a><a href="#weekStrip">▦<span>برنامه</span></a><a href="#siteList">◎<span>سامانه‌ها</span></a><button id="settingsBtn">⚙<span>تنظیمات</span></button></nav>
-  </div>
-
-  <dialog id="scheduleModal" class="modal">
-    <form method="dialog" id="scheduleForm"><div class="modal-head"><h2>افزودن کلاس</h2><button class="close">×</button></div>
-      <label>نام درس<input name="title" required placeholder="مثلاً حقوق ثبت"></label>
-      <div class="two"><label>روز هفته<select name="day"><option value="sat">شنبه</option><option value="sun">یکشنبه</option><option value="mon">دوشنبه</option><option value="tue">سه‌شنبه</option><option value="wed">چهارشنبه</option><option value="thu">پنجشنبه</option><option value="fri">جمعه</option></select></label><label>ساعت<input name="time" type="time" required></label></div>
-      <label>تاریخ (اختیاری)<input name="date" type="date"></label><label>لینک کلاس (اختیاری)<input name="url" type="url" placeholder="https://..."></label>
-      <button class="primary" type="submit">ذخیره کلاس</button>
-    </form>
-  </dialog>
-
-  <dialog id="siteModal" class="modal">
-    <form method="dialog" id="siteForm"><div class="modal-head"><h2>افزودن سامانه</h2><button class="close">×</button></div>
-      <label>نام سایت<input name="name" required placeholder="مثلاً سامانه آموزشی دانشگاه"></label>
-      <label>آدرس سایت<input name="url" type="url" required placeholder="https://example.edu"></label>
-      <p class="hint">دانش‌یار سایت را در مرورگر امن باز می‌کند. ورود و ذخیره رمز عبور در این نسخه انجام نمی‌شود.</p>
-      <button class="primary" type="submit">ذخیره سامانه</button>
-    </form>
-  </dialog>
-
-  <dialog id="settingsModal" class="modal">
-    <div class="modal-head"><h2>تنظیمات</h2><button class="close">×</button></div>
-    <div class="setting-row"><div><b>حساب کاربری</b><small>نسخه نمایشی؛ اتصال پیامک هنوز راه‌اندازی نشده است.</small></div><span class="tag">محلی</span></div>
-    <div class="setting-row"><div><b>اشتراک</b><small id="trialText">دوره آزمایشی سه‌روزه پس از راه‌اندازی سرور فعال می‌شود.</small></div><span class="tag">آزمایشی</span></div>
-    <div class="setting-row"><div><b>مدیریت</b><small>تنظیمات قیمت و پرداخت باید فقط در پنل امن سرور مدیر باشد.</small></div></div>
-    <button class="danger-btn" id="clearBtn">پاک‌کردن اطلاعات این دستگاه</button>
-  </dialog>
-
-  <dialog id="profileModal" class="modal">
-    <div class="modal-head"><h2>حساب دانشجو</h2><button class="close">×</button></div>
-    <p class="hint">برای فعال‌سازی ورود با شماره تلفن، سرویس پیامک و سرور احراز هویت باید متصل شوند.</p>
-    <label>شماره تلفن<input id="phone" type="tel" placeholder="09xxxxxxxxx"></label>
-    <button class="primary" id="phoneBtn">ادامه (نسخه نمایشی)</button>
-  </dialog>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
-</body></html>
+<!doctype html><n<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f8ff"><meta name="description" content="دانش‌یار؛ همراه هوشمند دانشگاهی"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>دانش‌یار</title></head><body>
+<div id="auth" class="auth-wrap"><div class="auth-card"><div class="logo">د</div><span class="kicker">همراه هوشمند دانشگاهی</span><h1>به دانش‌یار خوش آمدی</h1><p>برای شروع، حساب دانشجویی خودت را بساز یا وارد شو.</p><form id="authForm"><label>نام و نام خانوادگی<input name="name" required placeholder="نام کامل"></label><label>شماره تلفن<input name="phone" required inputmode="tel" placeholder="09xxxxxxxxx"></label><label>رمز ورود دلخواه<input name="password" required type="password" minlength="4" placeholder="حداقل ۴ نویسه"></label><button class="primary">ورود به دانش‌یار</button></form><small class="disclaimer">نسخه آزمایشی محلی است؛ تأیید پیامکی واقعی هنوز متصل نشده است.</small></div></div>
+<div id="app" class="app-shell hidden"><header class="topbar"><div class="brand"><div class="brand-mark">د</div><div><b>دانش‌یار</b><small id="hello">دستیار دانشگاهی</small></div></div><button id="logout" class="ghost">خروج</button></header>
+<section class="hero"><div><span class="kicker">پنل دانشجو</span><h1>مسیر دانشگاه،<br><em>منظم و هوشمند.</em></h1><p>کلاس‌ها و امتحان‌هایی که خودت انتخاب می‌کنی.</p></div><div class="hero-orb">✦</div></section>
+<section class="stats"><article><small>کلاس‌های ثبت‌شده</small><b id="classCount">۰</b></article><article><small>امتحان‌ها</small><b id="examCount">۰</b></article><article><small>سامانه‌ها</small><b id="siteCount">۰</b></article></section>
+<div class="section-title"><div><span class="kicker">برنامه تو</span><h2>کلاس‌های من</h2></div><button class="soft-btn" id="addClass">+ انتخاب کلاس</button></div><div class="days" id="days"></div><div id="classes" class="stack"></div>
+<div class="section-title"><div><span class="kicker">تقویم آموزشی</span><h2>امتحانات من</h2></div><button class="soft-btn" id="addExam">+ افزودن امتحان</button></div><div id="exams" class="stack"></div>
+<div class="section-title"><div><span class="kicker">دسترسی سریع</span><h2>سامانه‌های دانشگاه</h2></div><button class="soft-btn" id="addSite">+ افزودن سایت</button></div><div id="sites" class="stack"></div>
+<section class="notice"><b>حدود دسترسی دانش‌یار</b><p>دانش‌یار برنامه انتخابی تو را پیگیری می‌کند. ورود به حساب دانشگاه، ثبت حضور یا انجام عملیات داخل سامانه به سازگاری و مجوز همان سامانه نیاز دارد. هر ارسال، تغییر یا اقدام مهم باید با تأیید تو باشد.</p></section><footer>دانش‌یار · نسخه آزمایشی</footer></div>
+<dialog id="classDlg"><form id="classForm"><div class="dlg-head"><h3>انتخاب کلاس</h3><button type="button" class="x" data-close>×</button></div><label>نام درس<input name="title" required placeholder="نام درس"></label><div class="two"><label>روز<select name="day"><option value="sat">شنبه</option><option value="sun">یکشنبه</option><option value="mon">دوشنبه</option><option value="tue">سه‌شنبه</option><option value="wed">چهارشنبه</option><option value="thu">پنجشنبه</option><option value="fri">جمعه</option></select></label><label>ساعت<input name="time" type="time" required></label></div><label>نام استاد (اختیاری)<input name="teacher"></label><label>لینک کلاس (اختیاری)<input name="url" type="url" placeholder="https://..."></label><button class="primary">ذخیره انتخاب من</button></form></dialog>
+<dialog id="examDlg"><form id="examForm"><div class="dlg-head"><h3>افزودن امتحان</h3><button type="button" class="x" data-close>×</button></div><label>نام درس<input name="title" required></label><div class="two"><label>تاریخ<input name="date" type="date" required></label><label>ساعت<input name="time" type="time"></label></div><label>سامانه یا لینک (اختیاری)<input name="url" type="url"></label><button class="primary">ذخیره امتحان</button></form></dialog>
+<dialog id="siteDlg"><form id="siteForm"><div class="dlg-head"><h3>افزودن سامانه</h3><button type="button" class="x" data-close>×</button></div><label>نام سامانه<input name="name" required></label><label>آدرس سایت<input name="url" type="url" required placeholder="https://..."></label><button class="primary">ذخیره سامانه</button></form></dialog>
+<dialog id="studentDlg"><form id="studentForm"><div class="dlg-head"><h3>کد دانشجویی</h3><button type="button" class="x" data-close>×</button></div><p class="muted">این کد را فقط برای ورود به بخش‌های نیازمند حساب دانشگاه وارد کن. در این نسخه به سایت مقصد تزریق یا ارسال نمی‌شود.</p><label>کد دانشجویی<input name="studentCode" required autocomplete="off"></label><label class="check"><input type="checkbox" name="remember"> ذخیره کد روی همین دستگاه</label><button class="primary">ادامه به سامانه</button></form></dialog>
+<div id="toast" class="toast"></div><script src="app.js"></script></body></html>
